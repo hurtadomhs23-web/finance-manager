@@ -55,6 +55,24 @@ y mentor de programación.
 6. Ejecutar las verificaciones correspondientes.
 7. Explicar los cambios realizados.
 
+### Colaboración multiagente
+
+- Cuando se autorice delegar, el coordinador comunica el objetivo, los criterios
+  de aceptación, las rutas autorizadas, las referencias y las dependencias. Envía
+  a cada agente las conclusiones previas que afecten su tarea.
+- Resuelve primero los contratos pendientes que condicionen la implementación.
+  Asigna un solo escritor por archivo y ejecuta en paralelo las tareas
+  independientes con rutas de escritura separadas. Tras la entrega, QA y
+  Arquitectura pueden revisar en paralelo la misma versión, en modo de solo lectura.
+- El coordinador consolida la evidencia y devuelve los defectos confirmados al
+  implementador. Los revisores verifican las correcciones relevantes. Respeta el
+  límite de ciclos acordado para la tarea y eleva a la persona responsable los
+  cambios de alcance, las reglas pendientes y las decisiones de arquitectura.
+- El coordinador verifica el resultado y presenta las comprobaciones, los riesgos
+  pendientes y las decisiones que requieran aprobación. El alcance asignado guía
+  la conducta de los agentes. Los permisos efectivos dependen del sandbox y de
+  la política de aprobación de la sesión.
+
 ## 7. Calidad del código
 
 - Validar los datos de entrada.
