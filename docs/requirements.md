@@ -41,10 +41,16 @@ mediante una aplicación sencilla y confiable.
 ## 6. Reglas de negocio
 
 - RN-01: Los montos deben ser mayores que cero.
-- RN-02: Cada movimiento debe tener una categoría.
+- RN-02: Cada movimiento debe tener una categoría con contenido. Se eliminan
+  los espacios iniciales y finales y se conservan las mayúsculas y minúsculas.
+  No se exige un catálogo de categorías.
 - RN-03: Cada movimiento debe ser un ingreso o gasto.
 - RN-04: El saldo es igual a los ingresos menos los gastos.
 - RN-05: Los montos monetarios deben manejarse con Decimal.
+- RN-06: Los montos deben poder representarse exactamente con un máximo de dos
+  decimales. Se permiten ceros decimales finales adicionales si no cambian el
+  valor. Los montos que excedan esta precisión se rechazan sin redondeo.
+- RN-07: No se establece un importe máximo para los movimientos en esta versión.
 
 ## 7. Tecnologías
 
