@@ -12,9 +12,9 @@ mediante una aplicación sencilla y confiable.
 
 ## 3. Alcance de la versión 1.0
 
-- Aplicación de consola (CLI).
+- Aplicación de consola (CLI) en español.
 - Desarrollo con Python 3.13.
-- Moneda: soles peruanos (PEN).
+- Moneda: soles peruanos (PEN), mostrados como `S/.`.
 - Almacenamiento temporal en memoria.
 - Sin base de datos.
 - Sin interfaz web.
@@ -30,6 +30,12 @@ mediante una aplicación sencilla y confiable.
 - RF-06: Mostrar un resumen financiero.
 - RF-07: Salir de la aplicación.
 
+El menú ofrece seis opciones: registrar ingreso, registrar gasto, consultar
+historial, consultar saldo, mostrar el resumen financiero y salir. La categoría
+se solicita al registrar cada movimiento. El comando devuelve el código `0` al
+elegir salir o al recibir fin de entrada (EOF), y el código `130` ante una
+interrupción de teclado.
+
 ## 5. Requisitos no funcionales
 
 - RNF-01: Código legible y organizado.
@@ -37,6 +43,13 @@ mediante una aplicación sencilla y confiable.
 - RNF-03: Interfaz de consola fácil de utilizar.
 - RNF-04: Compatibilidad con Python 3.13.
 - RNF-05: Manejo adecuado de errores.
+
+La entrada del importe acepta dígitos ASCII y un punto decimal opcional, con
+dígitos a ambos lados del punto. Se eliminan los espacios exteriores. Se
+rechazan la notación científica, los separadores de miles, la coma decimal y el
+signo positivo explícito. Ante una opción o un dato inválido, se muestra un
+mensaje y se vuelve al menú. Es posible cancelar un registro escribiendo
+`cancelar` al introducir el importe. Los movimientos incompletos se descartan.
 
 ## 6. Reglas de negocio
 

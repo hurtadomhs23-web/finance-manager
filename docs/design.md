@@ -23,21 +23,24 @@ Cada movimiento tendrá tres campos obligatorios.
 
 | Función | Responsabilidad |
 | --- | --- |
-| `main` | Mostrar el menú, leer la opción y ejecutar la acción elegida. |
-| `register_transaction` | Recibir el tipo según la opción del menú, pedir el importe y la categoría, validarlos y agregar el movimiento a la lista. |
+| `main` | Delegar en la CLI y devolver su código de salida. |
+| `run` | Crear la lista de la sesión, mostrar el menú y ejecutar la opción elegida con funciones de entrada y salida inyectables. |
+| `prompt_transaction` | Pedir el importe y la categoría y pasar los datos al servicio de registro, que valida el movimiento mediante el modelo antes de agregarlo. |
 | `show_history` | Mostrar los movimientos en orden de registro o indicar que el historial está vacío. |
 | `calculate_totals` | Sumar por separado los ingresos y los gastos, y calcular el saldo como ingresos menos gastos. |
-| `show_summary` | Mostrar el total de ingresos, el total de gastos y el saldo en PEN. |
+| `show_summary` | Mostrar el total de ingresos, el total de gastos y el saldo como importes en PEN con `S/.`. |
 
 ## Flujo de funcionamiento
 
 1. Iniciar con una lista de movimientos vacía y mostrar el menú.
 2. Leer la opción elegida. El usuario puede registrar un ingreso, registrar un gasto, consultar el historial, ver el saldo, ver el resumen financiero o salir.
-3. Ejecutar la acción. Si la opción o algún dato es inválido, mostrar un mensaje claro y permitir otro intento. El registro se agrega únicamente cuando todos sus datos son válidos.
-4. Volver al menú después de cada operación hasta que el usuario elija salir.
+3. Al registrar un movimiento, quitar los espacios exteriores del importe y permitir `cancelar` en ese campo. Verificar que el importe contenga dígitos ASCII y, si hay punto decimal, que tenga dígitos a ambos lados. Rechazar notación científica, separadores de miles, coma decimal y signo positivo explícito.
+4. Convertir el importe a `Decimal` y solicitar la categoría. El modelo valida el importe y la categoría, incluidos los ceros decimales adicionales que no cambian el valor. El servicio agrega solo movimientos completos y válidos.
+5. Volver al menú después de cada operación. Si la opción o algún dato es inválido, mostrar un mensaje antes de volver. Si se cancela el registro, volver sin agregar un movimiento.
+6. Terminar con código `0` al elegir salir o recibir EOF, o con código `130` ante una interrupción de teclado. Descartar los datos de un registro incompleto.
 
 ## Limitaciones de la primera versión
 
 - La aplicación se ejecutará en la consola con Python 3.13. La interfaz web y la autenticación quedan fuera del alcance.
 - Los movimientos se guardarán temporalmente en memoria y se perderán al cerrar la aplicación. La primera versión no usará una base de datos.
-- Todos los importes se registrarán y mostrarán en soles peruanos (PEN).
+- La interfaz estará en español y mostrará los importes en soles peruanos (PEN) con `S/.`.

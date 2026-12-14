@@ -1,2 +1,5 @@
-def main() -> None:
-    print("Hello from finance-manager!")
+from finance_manager.cli import run
+
+
+def main() -> int:
+    return run(input, print)
